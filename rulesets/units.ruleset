@@ -1,0 +1,324 @@
+; Uncivilized Units Ruleset (v1.1)
+; Author: Omega (Sletten Fleet) for Uncivilized (Civ 3 / civ2civ3 cyber reskin)
+; Aligned with Kenna's PLAN v1 & Pete's Cool-Hacker Direction
+
+[datafile]
+description = "Uncivilized Units & Hacker Gadgets Ruleset"
+options = "+Freeciv-ruleset-3.0-Devel-2017.Jan.02"
+format_version = 30
+
+; ---------------------------------------------------------
+; 1. IaC Deployer (Vanilla Settler)
+; ---------------------------------------------------------
+[unit_deployer]
+name          = _("IaC Deployer")
+class         = "Land"
+tech_req      = "None"
+obsolete_by   = "None"
+graphic       = "u.settler"
+graphic_alt   = "-"
+build_cost    = 40
+pop_cost      = 1
+attack        = 0
+defense       = 1
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 2
+uk_gold       = 0
+uk_shield     = 1
+uk_food       = 1
+flags         = "Settlers", "NonMil", "Cities"
+roles         = "Settler"
+helptext      = _("\
+Infrastructure-as-Code deployment script that spins up new service nodes and\n\
+cluster presences on active subnets.\n\
+[OSSTMM 4: Property: Characteristics, Phase: Intent]\
+")
+
+; ---------------------------------------------------------
+; 2. Sysadmin (Vanilla Worker)
+; ---------------------------------------------------------
+[unit_engineer]
+name          = _("Sysadmin")
+class         = "Land"
+tech_req      = "Command-Line Interface"
+obsolete_by   = "None"
+graphic       = "u.worker"
+graphic_alt   = "-"
+build_cost    = 25
+pop_cost      = 0
+attack        = 0
+defense       = 1
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 2
+uk_shield     = 1
+flags         = "Settlers", "NonMil"
+roles         = "Worker"
+helptext      = _("\
+Sysadmin automation process that provisions VLAN trunks, lays fiber backbones,\n\
+and remediates legacy technical debt on subnets.\n\
+[OSSTMM 4: Property: Resources, Phase: Resolve]\
+")
+
+; ---------------------------------------------------------
+; 3. Script Kiddie (Vanilla Warrior)
+; ---------------------------------------------------------
+[unit_edr]
+name          = _("Script Kiddie")
+class         = "Land"
+tech_req      = "None"
+obsolete_by   = "None"
+graphic       = "u.warrior"
+graphic_alt   = "-"
+build_cost    = 10
+attack        = 1
+defense       = 1
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 2
+uk_shield     = 1
+flags         = "None"
+roles         = "DefendOk", "FirstBuild"
+helptext      = _("\
+Entry-level attacker running automated point-and-click tools. Cheap base defense\n\
+or nuisance harassment against exposed network ports.\n\
+[OSSTMM 4: Property: Force, Phase: React]\
+")
+
+; ---------------------------------------------------------
+; 4. SIEM Agent (Vanilla Phalanx)
+; ---------------------------------------------------------
+[unit_phalanx]
+name          = _("SIEM")
+class         = "Land"
+tech_req      = "None"
+obsolete_by   = "None"
+graphic       = "u.phalanx"
+graphic_alt   = "-"
+build_cost    = 20
+attack        = 1
+defense       = 2
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 2
+uk_shield     = 1
+flags         = "None"
+roles         = "DefendGood"
+helptext      = _("\
+Security Information and Event Management agent. Correlates event logs across\n\
+hosts, providing fortified defense against incoming exploit traffic.\n\
+[OSSTMM 4: Property: Narrative, Phase: React]\
+")
+
+; ---------------------------------------------------------
+; 5. IR Sweeper (Vanilla Legion)
+; ---------------------------------------------------------
+[unit_ir_sweeper]
+name          = _("IR Sweeper")
+class         = "Land"
+tech_req      = "Blue Team Threat Hunting"
+obsolete_by   = "None"
+graphic       = "u.legion"
+graphic_alt   = "-"
+build_cost    = 25
+attack        = 5
+defense       = 3
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 4
+uk_shield     = 1
+flags         = "None"
+roles         = "DefendGood", "AttackFast"
+helptext      = _("\
+Incident Response threat hunter. Actively sweeps enterprise subnets for\n\
+anomalous telemetry and forcefully evicts unmasked rootkit footholds.\n\
+[OSSTMM 4: Property: Force, Phase: React]\
+")
+
+; ---------------------------------------------------------
+; 6. nmap / Port Scanner (Vanilla Catapult)
+; ---------------------------------------------------------
+[unit_scanner]
+name          = _("nmap / Port Scanner")
+class         = "Land"
+tech_req      = "Nmap Port Scanning"
+obsolete_by   = "None"
+graphic       = "u.catapult"
+graphic_alt   = "-"
+build_cost    = 40
+attack        = 6
+defense       = 1
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 3
+uk_shield     = 1
+flags         = "None"
+roles         = "None"
+helptext      = _("\
+Fyodor's legendary network mapper. Executes aggressive SYN scanning and OS\n\
+fingerprinting to unmask listening daemons from adjacent subnets.\n\
+[OSSTMM 4: Property: Characteristics, Phase: Intent]\
+")
+
+; ---------------------------------------------------------
+; 7. Rootkit Foothold (Vanilla Spy/Diplomat)
+; ---------------------------------------------------------
+[unit_foothold]
+name          = _("Rootkit Foothold")
+class         = "Land"
+tech_req      = "Persistent Kernel Implants"
+obsolete_by   = "None"
+graphic       = "u.spy"
+graphic_alt   = "-"
+build_cost    = 30
+attack        = 0
+defense       = 0
+hitpoints     = 10
+firepower     = 1
+move_rate     = 2
+vision_radius_sq = 8
+uk_gold       = 2 ; Drains budget (stealth spend) to remain unmasked
+flags         = "Diplomat", "Spy", "IgnHostile", "SuperSpy", "NonMil"
+roles         = "Spy"
+helptext      = _("\
+Stealthy in-memory kernel implant maintaining persistent access within a remote\n\
+host. Requires continuous upkeep. Evicted upon discovery by an IR Sweeper.\n\
+[OSSTMM 4: Property: Narrative, Phase: Resolve]\
+")
+
+; ---------------------------------------------------------
+; 8. Darknet Probe (Vanilla Trireme)
+; ---------------------------------------------------------
+[unit_packet_crafter]
+name          = _("Darknet Probe")
+class         = "Oceanic"
+tech_req      = "Tor & The Darknet"
+obsolete_by   = "None"
+graphic       = "u.trireme"
+graphic_alt   = "-"
+build_cost    = 40
+attack        = 2
+defense       = 2
+hitpoints     = 10
+firepower     = 1
+move_rate     = 3
+vision_radius_sq = 4
+uk_shield     = 1
+flags         = "BadCityDefender"
+roles         = "Explorer"
+helptext      = _("\
+Onion-routing raw packet crafter that navigates unrouted darknet space to bridge\n\
+isolated subnets and air-gapped enclaves.\n\
+[OSSTMM 4: Property: Context, Phase: Intent]\
+")
+
+; ---------------------------------------------------------
+; 9. Rubber Ducky Deployer (Vanilla Chariot)
+; ---------------------------------------------------------
+[unit_ducky]
+name          = _("Rubber Ducky Deployer")
+class         = "Land"
+tech_req      = "BadUSB & Rubber Ducky"
+obsolete_by   = "None"
+graphic       = "u.phalanx"
+graphic_alt   = "-"
+build_cost    = 25
+attack        = 3
+defense       = 1
+hitpoints     = 10
+firepower     = 1
+move_rate     = 3
+vision_radius_sq = 3
+uk_shield     = 1
+flags         = "None"
+roles         = "AttackFast"
+helptext      = _("\
+Hak5 USB keystroke injector disguised as a thumbdrive. Drops instant reverse\n\
+shells within seconds of physical host access.\n\
+[OSSTMM 4: Channel: Physical / Human, Phase: Intent]\
+")
+
+; ---------------------------------------------------------
+; 10. WiFi Pineapple Drone (Vanilla Horseman)
+; ---------------------------------------------------------
+[unit_pineapple]
+name          = _("WiFi Pineapple Drone")
+class         = "Land"
+tech_req      = "WiFi Pineapples & Rogue APs"
+obsolete_by   = "None"
+graphic       = "u.horseman"
+graphic_alt   = "-"
+build_cost    = 30
+attack        = 3
+defense       = 1
+hitpoints     = 10
+firepower     = 1
+move_rate     = 3
+vision_radius_sq = 4
+uk_shield     = 1
+flags         = "None"
+roles         = "AttackFast"
+helptext      = _("\
+Mobile rogue AP broadcasting beacon floods and Karma responses to lure roaming\n\
+devices onto an attacker-controlled gateway.\n\
+[OSSTMM 4: Channel: Wireless, Phase: React]\
+")
+
+; ---------------------------------------------------------
+; 11. Flipper Zero Scout (Vanilla Explorer)
+; ---------------------------------------------------------
+[unit_flipper]
+name          = _("Flipper Zero Scout")
+class         = "Land"
+tech_req      = "Flipper Zero & Sub-GHz"
+obsolete_by   = "None"
+graphic       = "u.explorer"
+graphic_alt   = "-"
+build_cost    = 30
+attack        = 1
+defense       = 2
+hitpoints     = 10
+firepower     = 1
+move_rate     = 3
+vision_radius_sq = 6
+uk_shield     = 1
+flags         = "IgTer", "NonMil"
+roles         = "Explorer"
+helptext      = _("\
+Pocket multi-tool hacking gadget. Clones NFC/RFID access badges and captures\n\
+sub-GHz radio bursts across physical facilities.\n\
+[OSSTMM 4: Channel: Wireless / Physical, Phase: Intent]\
+")
+
+; ---------------------------------------------------------
+; 12. Agentic AI Swarm (Vanilla Modern Armor)
+; ---------------------------------------------------------
+[unit_agentic_swarm]
+name          = _("Agentic AI Swarm")
+class         = "Land"
+tech_req      = "Agentic AI Red/Blue Swarms"
+obsolete_by   = "None"
+graphic       = "u.armor"
+graphic_alt   = "-"
+build_cost    = 100
+attack        = 12
+defense       = 8
+hitpoints     = 20
+firepower     = 2
+move_rate     = 4
+vision_radius_sq = 8
+uk_shield     = 3
+flags         = "None"
+roles         = "AttackFast", "DefendGood"
+helptext      = _("\
+Autonomous swarm of LLM red-team and blue-team agents conducting real-time\n\
+vulnerability synthesis and automated containment.\n\
+[OSSTMM 4: Property: Adaptability, Phase: Resolve]\
+")

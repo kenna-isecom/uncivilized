@@ -1,0 +1,458 @@
+; Uncivilized Techs Ruleset (v1)
+; Author: Omega (Sletten Fleet) for Uncivilized (Civ 3 / civ2civ3 cyber reskin)
+; Infused with Authentic Hacker Lore, Physical Gadgets & OSSTMM 4
+
+[datafile]
+description = "Uncivilized Dark Hacking & Cyber History Tech Tree"
+options = "+Freeciv-ruleset-3.0-Devel-2017.Jan.02"
+format_version = 30
+
+; --------------------------------------------------------------------------
+; ERA 1: PHREAKING & THE UNDERGROUND DAWN (1969-1989)
+; --------------------------------------------------------------------------
+
+[advance_hacker_mindset]
+name          = _("Hacker Mindset")
+req1          = "None"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.alphabet"
+graphic_alt   = "-"
+helptext      = _("\
+[The Hacker Ethos]\n\
+Curiosity, exploration, and the drive to understand how systems tick under the hood.\n\
+Information wants to be free. Unlocks CLI scripting.\
+")
+
+[advance_packet_switching]
+name          = _("Packet Switching")
+req1          = "None"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.pottery"
+graphic_alt   = "-"
+helptext      = _("\
+[ARPANET 1969 Origins]\n\
+Leonard Kleinrock, Paul Baran, and the Interface Message Processors (IMPs).\n\
+Breaks raw data streams into self-routed packets traversing distributed paths.\
+")
+
+[advance_blue_boxing]
+name          = _("Blue Boxing (2600Hz)")
+req1          = "Hacker Mindset"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.bronze_working"
+graphic_alt   = "-"
+helptext      = _("\
+[Cap'n Crunch & Phone Phreaking]\n\
+John Draper discovering that a toy Cap'n Crunch whistle precisely outputs 2600Hz,\n\
+seizing telephone trunk lines for free international operator routing.\
+")
+
+[advance_wardialing]
+name          = _("War Dialing & Modems")
+req1          = "Blue Boxing (2600Hz)"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.writing"
+graphic_alt   = "-"
+helptext      = _("\
+[WarGames 1983 Era]\n\
+Automated dialers scanning telephone exchanges tone-by-tone to uncover hidden\n\
+carrier modems, PBX systems, and defense mainframes.\
+")
+
+[advance_bbs_underground]
+name          = _("BBS Underground")
+req1          = "War Dialing & Modems"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.ceremonial_burial"
+graphic_alt   = "-"
+helptext      = _("\
+[Textfiles & Warez Trading]\n\
+Dial-up Bulletin Board Systems running ASCII hacker zines, anarchy textfiles,\n\
+phreaking manuals, and underground community boards.\
+")
+
+[advance_tcp_ip]
+name          = _("TCP/IP Protocol Stack")
+req1          = "Packet Switching"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.iron_working"
+graphic_alt   = "-"
+helptext      = _("\
+[Vint Cerf & Bob Kahn]\n\
+The universal communication lingua franca uniting global networks across ports,\n\
+three-way handshakes, and packet headers.\
+")
+
+[advance_morris_worm]
+name          = _("The Morris Worm")
+req1          = "TCP/IP Protocol Stack"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.the_wheel"
+graphic_alt   = "-"
+helptext      = _("\
+[First Network Worm - Nov 1988]\n\
+Robert Tappan Morris releasing 99 lines of C code targeting fingerd, sendmail,\n\
+and rsh. Accidentally paralyzed 10% of the nascent internet.\
+")
+
+[advance_cfaa]
+name          = _("CFAA Legislation")
+req1          = "War Dialing & Modems"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.code_of_laws"
+graphic_alt   = "-"
+helptext      = _("\
+[Operation Sundevil & Hacker Crackdowns]\n\
+The 1986 Computer Fraud and Abuse Act and Secret Service raids, sparking the\n\
+creation of the Electronic Frontier Foundation (EFF).\
+")
+
+; --------------------------------------------------------------------------
+; ERA 2: SCRIPT KIDDIES & SMASHING THE STACK (1990-1999)
+; --------------------------------------------------------------------------
+
+[advance_daemons]
+name          = _("Unauthenticated Daemons")
+req1          = "TCP/IP Protocol Stack"
+req2          = "CFAA Legislation"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.monotheism"
+graphic_alt   = "-"
+helptext      = _("\
+[Wild West Internet Services]\n\
+Early public internet services (HTTP, SMTP, FTP, DNS) running with zero auth\n\
+and full root privileges. The birth of web server hosting.\
+")
+
+[advance_port_scanning]
+name          = _("Nmap Port Scanning")
+req1          = "TCP/IP Protocol Stack"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.feudalism"
+graphic_alt   = "-"
+helptext      = _("\
+[Fyodor in Phrack 51 - 1997]\n\
+Stealth TCP SYN scanning, banner grabbing, and OS fingerprinting. Turns network\n\
+surveillance into a precise reconnaissance science.\
+")
+
+[advance_smash_stack]
+name          = _("Smashing the Stack")
+req1          = "Unauthenticated Daemons"
+req2          = "Port Scanning"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.chivalry"
+graphic_alt   = "-"
+helptext      = _("\
+[Aleph One in Phrack 49 - 1996]\n\
+Buffer overflow exploitation. Overwriting instruction pointers on the call stack\n\
+with NOP sleds and raw shellcode to hijack CPU execution.\
+")
+
+[advance_cypherpunks_pgp]
+name          = _("Cypherpunk Cryptography")
+req1          = "Unauthenticated Daemons"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.theology"
+graphic_alt   = "-"
+helptext      = _("\
+[Phil Zimmermann & The Crypto Wars]\n\
+Pretty Good Privacy (PGP) and public-key cryptography. Weaponizing math to\n\
+defend human privacy against government wiretaps.\
+")
+
+[advance_back_orifice]
+name          = _("Cult of the Dead Cow (cDc)")
+req1          = "Smash the Stack"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.gunpowder"
+graphic_alt   = "-"
+helptext      = _("\
+[DEF CON 1998 - Back Orifice]\n\
+Deth Veggie and the cDc releasing Back Orifice and NetBus. Proved that Windows 95/98\n\
+machines could be remotely puppeteered over stealth Trojan ports.\
+")
+
+[advance_stateful_firewalls]
+name          = _("Stateful Packet Firewalls")
+req1          = "Port Scanning"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.invention"
+graphic_alt   = "-"
+helptext      = _("\
+[Check Point Firewall-1 Era]\n\
+Tracking active TCP connection states. Inbound packets without a matching\n\
+outbound request are silently dropped. +100% host defense.\
+")
+
+[advance_l0pht_sniffers]
+name          = _("Packet Sniffers & L0pht")
+req1          = "Port Scanning"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.engineering"
+graphic_alt   = "-"
+helptext      = _("\
+[L0pht Heavy Industries (1998)]\n\
+Mudge, Dildog, and the L0pht hackers telling the US Senate they could take down\n\
+the entire internet in 30 minutes. Promiscuous packet capture & L0phtCrack.\
+")
+
+[advance_hackerspaces]
+name          = _("Hackerspace Collectives")
+req1          = "Cypherpunk Cryptography"
+req2          = "Cult of the Dead Cow (cDc)"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.education"
+graphic_alt   = "-"
+helptext      = _("\
+[c-base, Chaos Computer Club, DEF CON]\n\
+Physical maker spaces and underground collectives where hackers assemble,\n\
+share zero-days, build lockpicking tools, and organize global cons.\
+")
+
+; --------------------------------------------------------------------------
+; ERA 3: NATION-STATE APTS & HARDWARE GADGETS (2000-2019)
+; --------------------------------------------------------------------------
+
+[advance_hardware_implants]
+name          = _("BadUSB & Rubber Ducky")
+req1          = "Hackerspaces"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.magnetism"
+graphic_alt   = "-"
+helptext      = _("\
+[Hak5 USB Keystroke Injection]\n\
+Microcontroller masquerading as a human keyboard. Injects 1,000 words per minute\n\
+to spawn covert PowerShell reverse shells within three seconds of insertion.\
+")
+
+[advance_wifi_pineapple]
+name          = _("WiFi Pineapples & Rogue APs")
+req1          = "Hackerspaces"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.navigation"
+graphic_alt   = "-"
+helptext      = _("\
+[Karma & Evil Twin Attacks]\n\
+Broadcasting fake SSIDs to hijack roaming wireless devices, executing SSL stripping\n\
+and man-in-the-middle credential capture.\
+")
+
+[advance_persistent_implants]
+name          = _("Persistent Kernel Implants")
+req1          = "Smash the Stack"
+req2          = "Stateful Packet Firewalls"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.espionage"
+graphic_alt   = "-"
+helptext      = _("\
+[Equation Group & Shadow Brokers Tradecraft]\n\
+DoublePulsar and kernel-level rootkits establishing persistent footholds.\n\
+Drains ongoing upkeep (stealth spend) to remain unmasked by IR sweepers.\
+")
+
+[advance_stuxnet]
+name          = _("Stuxnet & ICS Sabotage")
+req1          = "Persistent Kernel Implants"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.replaceable_parts"
+graphic_alt   = "-"
+helptext      = _("\
+[Natanz 2010 - The First Cyber Weapon]\n\
+Four zero-days, stolen Realtek digital certificates, and PLC frequency-drive\n\
+sabotage. Proved malware can tear physical industrial hardware apart.\
+")
+
+[advance_mimikatz]
+name          = _("Mimikatz & Pass-the-Hash")
+req1          = "Cypherpunk Cryptography"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.industrialization"
+graphic_alt   = "-"
+helptext      = _("\
+[Benjamin Delpy - 2011]\n\
+Extracting plaintext passwords, NTLM hashes, and Kerberos tickets directly from\n\
+LSASS process memory. Unlocks instant enterprise domain dominance.\
+")
+
+[advance_tor_darknet]
+name          = _("Tor & The Darknet")
+req1          = "Cypherpunk Cryptography"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.combustion"
+graphic_alt   = "-"
+helptext      = _("\
+[Onion Routing & Offshore Bunkers]\n\
+Multi-hop encrypted proxy chains and hidden services (.onion). Allows untraceable\n\
+packet transit across darknet ocean space.\
+")
+
+[advance_ransomware]
+name          = _("Ransomware & Extortion")
+req1          = "Tor & The Darknet"
+req2          = "Mimikatz & Pass-the-Hash"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.corporation"
+graphic_alt   = "-"
+helptext      = _("\
+[CryptoLocker to WannaCry]\n\
+Asymmetric encryption locking node filesystem volumes. Threatens data leaks on\n\
+underground extortion sites to bleed victim organization budgets.\
+")
+
+[advance_blue_team_hunting]
+name          = _("Blue Team Threat Hunting")
+req1          = "Stateful Packet Firewalls"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.nationalism"
+graphic_alt   = "-"
+helptext      = _("\
+[SANS Incident Response & EDR Grids]\n\
+Live memory triage, YARA signature scans, and anomaly detection. Unlocks the\n\
+IR Sweeper unit to detect and evict persistent footholds.\
+")
+
+; --------------------------------------------------------------------------
+; ERA 4: AUTONOMOUS SHADOWS & ZERO-CLICKS (2020-2036+)
+; --------------------------------------------------------------------------
+
+[advance_flipper_zero]
+name          = _("Flipper Zero & Sub-GHz")
+req1          = "BadUSB & Rubber Ducky"
+req2          = "WiFi Pineapples & Rogue APs"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.radio"
+graphic_alt   = "-"
+helptext      = _("\
+[Pocket Cyber-Tamagotchi]\n\
+Portable multi-tool hacking device: sub-GHz radio transceivers, RFID/NFC cloner,\n\
+infrared blaster, and BadUSB payload launcher in a handheld casing.\
+")
+
+[advance_omg_cables]
+name          = _("Covert O.MG Hardware")
+req1          = "BadUSB & Rubber Ducky"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.mass_production"
+graphic_alt   = "-"
+helptext      = _("\
+[Weaponized Charging Cables]\n\
+A malicious USB cable concealing an internal web server, 802.11 radio, and\n\
+keystroke injector inside a factory-molded Lightning/USB-C plug.\
+")
+
+[advance_zero_click]
+name          = _("Zero-Click Exploits (Pegasus)")
+req1          = "Persistent Kernel Implants"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.flight"
+graphic_alt   = "-"
+helptext      = _("\
+[NSO Group BLASTPASS / FORCEDENTRY]\n\
+Silent compromise via unseen iMessage rendering or image parsing bugs. Requires\n\
+zero user interaction to compromise target devices.\
+")
+
+[advance_lolbins]
+name          = _("Living off the Land (LOLBins)")
+req1          = "Blue Team Threat Hunting"
+req2          = "Mimikatz & Pass-the-Hash"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.refining"
+graphic_alt   = "-"
+helptext      = _("\
+[Stealth Execution via Legitimate Binaries]\n\
+Executing malicious commands using built-in system tools (certutil, powershell,\n\
+wmic, bash). Leaves zero malware binaries on disk for EDR sensors to flag.\
+")
+
+[advance_supply_chain_poison]
+name          = _("Supply Chain Poisoning")
+req1          = "LOLBins"
+req2          = "None"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.computers"
+graphic_alt   = "-"
+helptext      = _("\
+[SolarWinds & XZ Utils Backdoors]\n\
+Infiltrating upstream software build pipelines and developer dependencies.\n\
+Compromises thousands of downstream nodes upon automated update.\
+")
+
+[advance_zero_trust_core]
+name          = _("Zero Trust Architecture")
+req1          = "Blue Team Threat Hunting"
+req2          = "Cypherpunk Cryptography"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.fission"
+graphic_alt   = "-"
+helptext      = _("\
+[BeyondCorp & Hardware Security Keys]\n\
+Eliminating implicit trust. Every packet, credential, and process is continuously\n\
+re-verified with FIDO2 hardware tokens and micro-segmentation.\
+")
+
+[advance_agentic_ai_swarms]
+name          = _("Agentic AI Red/Blue Swarms")
+req1          = "Supply Chain Poisoning"
+req2          = "Zero Trust Architecture"
+root_req      = "None"
+flags         = "None"
+graphic       = "a.synthetic_fibers"
+graphic_alt   = "-"
+helptext      = _("\
+[Autonomous Cyber Warfare - Sletten AI Hub Frontier]\n\
+Autonomous LLM-driven agent collectives discovering 0-days, orchestrating live\n\
+incident response, and waging real-time cyber strategy.\
+")

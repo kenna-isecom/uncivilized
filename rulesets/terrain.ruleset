@@ -1,0 +1,149 @@
+; Uncivilized Terrain Ruleset (v0)
+; Author: Omega (Sletten Fleet) for Uncivilized (Freeciv-web cyber reskin)
+
+[datafile]
+description = "Uncivilized Network Topology & Terrain Ruleset"
+options = "+Freeciv-ruleset-3.0-Devel-2017.Jan.02"
+format_version = 30
+
+[control]
+flags =
+  { "name", "helptxt"
+    "NoBarbs", _("Barbaric malware does not spawn on this subnet.")
+    "NoCities", _("Cannot deploy service nodes on this topology.")
+  }
+
+; ---------------------------------------------------------
+; 1. Darknet / Unrouted Space (Vanilla Ocean)
+; ---------------------------------------------------------
+[terrain_darknet]
+name                 = _("Darknet")
+graphic              = "t.ocean"
+graphic_alt          = "-"
+identifier           = " "
+class                = "Oceanic"
+movement_cost        = 1
+defense_bonus        = 0
+food                 = 0 ; Compute
+shield               = 0 ; Storage
+trade                = 2 ; Darknet traffic / intelligence
+flags                = "NoCities"
+helptext             = _("\
+Unrouted, public, or hostile exterior network space. Standard service nodes\n\
+cannot be established here. Traversed by tunneling probes and packet crafters.\
+")
+
+; ---------------------------------------------------------
+; 2. Corporate Subnet (LAN) (Vanilla Grassland)
+; ---------------------------------------------------------
+[terrain_corp_lan]
+name                 = _("Corporate LAN")
+graphic              = "t.grassland"
+graphic_alt          = "-"
+identifier           = "g"
+class                = "Land"
+movement_cost        = 1
+defense_bonus        = 10
+food                 = 2 ; High compute base
+shield               = 1 ; Stable infrastructure
+trade                = 1 ; Internal budget
+helptext             = _("\
+Internal corporate local area network. High compute capacity and reliable\n\
+throughput for deploying core business services.\
+")
+
+; ---------------------------------------------------------
+; 3. Public DMZ / Cloud VPC (Vanilla Plains)
+; ---------------------------------------------------------
+[terrain_public_dmz]
+name                 = _("Public DMZ")
+graphic              = "t.plains"
+graphic_alt          = "-"
+identifier           = "p"
+class                = "Land"
+movement_cost        = 1
+defense_bonus        = 0
+food                 = 1 ; Moderate compute
+shield               = 2 ; High I/O throughput
+trade                = 2 ; Direct ingress/egress revenue
+helptext             = _("\
+Demilitarized zone or public cloud VPC. Generates high bandwidth and throughput,\n\
+but lacks internal segmentation, making it vulnerable to scanning and exploits.\
+")
+
+; ---------------------------------------------------------
+; 4. Segmented VLAN (Vanilla Hills)
+; ---------------------------------------------------------
+[terrain_vlan]
+name                 = _("Segmented VLAN")
+graphic              = "t.hills"
+graphic_alt          = "-"
+identifier           = "h"
+class                = "Land"
+movement_cost        = 2
+defense_bonus        = 50
+food                 = 1
+shield               = 1
+trade                = 0
+helptext             = _("\
+Micro-segmented network partition. Movement through internal inspection gates\n\
+incurs latency, but stationed defenders gain a +50% defense bonus against sweeps.\
+")
+
+; ---------------------------------------------------------
+; 5. Perimeter Firewall (Vanilla Mountains)
+; ---------------------------------------------------------
+[terrain_firewall]
+name                 = _("Perimeter Firewall")
+graphic              = "t.mountains"
+graphic_alt          = "-"
+identifier           = "m"
+class                = "Land"
+movement_cost        = 3
+defense_bonus        = 100
+food                 = 0
+shield               = 1
+trade                = 0
+flags                = "NoCities"
+helptext             = _("\
+Hardened border inspection firewall. Blocks unauthorized packet transit.\n\
+Defenders stationed at the perimeter receive a +100% defense bonus.\
+")
+
+; ---------------------------------------------------------
+; 6. Legacy Technical Debt (Vanilla Swamp)
+; ---------------------------------------------------------
+[terrain_tech_debt]
+name                 = _("Legacy Debt")
+graphic              = "t.swamp"
+graphic_alt          = "-"
+identifier           = "s"
+class                = "Land"
+movement_cost        = 2
+defense_bonus        = -20
+food                 = 1
+shield               = 0
+trade                = 0
+helptext             = _("\
+Unpatched legacy infrastructure, deprecated libraries, and undocumented subnets.\n\
+Suffers a defensive penalty and prone to covert implant persistence.\
+")
+
+; ---------------------------------------------------------
+; 7. Air-Gapped Segment (Vanilla Desert)
+; ---------------------------------------------------------
+[terrain_air_gapped]
+name                 = _("Air-Gapped Segment")
+graphic              = "t.desert"
+graphic_alt          = "-"
+identifier           = "d"
+class                = "Land"
+movement_cost        = 1
+defense_bonus        = 20
+food                 = 0
+shield               = 1
+trade                = 0
+helptext             = _("\
+Isolated high-security network enclave with no external routing. Immune to remote\n\
+scans; requires physical sneaker-net or direct deployer bridging to access.\
+")
